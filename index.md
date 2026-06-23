@@ -1,3 +1,44 @@
+---
+layout: default
+title: CCTV Walkthrough
+---
+
+# CCTV - Hack The Box
+
+![Banner](assets/images/banner.png)
+
+**Difficulty:** Medium  
+**OS:** Linux  
+**Author:** Isaac Karanja
+
+---
+
+## Attack Path
+
+```mermaid
+flowchart TD
+
+A[Default Credentials]
+--> B[ZoneMinder]
+
+B --> C[CVE-2024-51482 SQLi]
+
+C --> D[Dump Hashes]
+
+D --> E[Crack Passwords]
+
+E --> F[SSH Access]
+
+F --> G[motionEye]
+
+G --> H[CVE-2025-60787]
+
+H --> I[Root Shell]
+
+
+
+
+
 Connected the machine with my KaLi linux attack machine via vpn.
 Scaned the given ip using nmap to see the services and open ports available in the network.You can also use rustscan to do the same
 
